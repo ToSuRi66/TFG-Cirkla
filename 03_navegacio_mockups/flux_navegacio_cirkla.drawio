@@ -1,0 +1,160 @@
+<mxfile host="app.diagrams.net" agent="Cirkla TFG">
+  <diagram id="cirkla-nav-flow" name="Flux de navegació — Cirkla">
+    <mxGraphModel dx="2293" dy="1149" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=Helvetica;fontSize=20;fontColor=#1A4329;" value="&lt;b&gt;CIRKLA — Flux de Navegació Complet&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 12px; color: #4A8256;&quot;&gt;Totes les pantalles i relacions separades per rol (Anònim · Usuari registrat · Administrador)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="660" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_pub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7F5F0;strokeColor=#1A4329;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1A4329;" value="ZONA PÚBLICA (Usuari anònim i registrat)" vertex="1">
+          <mxGeometry height="510" width="400" x="25" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_priv" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4EF;strokeColor=#4A8256;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1A4329;" value="ZONA PRIVADA (Usuari registrat — Comprador i Venedor)" vertex="1">
+          <mxGeometry height="510" width="1060" x="500" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_adm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8ECE9;strokeColor=#2E6B47;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#1A4329;" value="ZONA ADMINISTRACIÓ (Rol Administrador del portal)" vertex="1">
+          <mxGeometry height="200" width="1520" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="inici" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Inici / Catàleg Públic&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Cercador i filtres (preu, categoria, ubicació)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="320" x="80" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="fitxa" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Fitxa d&#39;Article&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Fotos, camps tècnics, estalvi CO2/aigua&lt;br&gt;Botons: Comprar · Oferta · Intercanvi · Favorit · Reportar&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="80" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="perfil_pub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Perfil Públic del Venedor&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Valoracions, articles en venda i selecció de lot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="320" x="80" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Inici de Sessió / Registre&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Accés al compte o creació d&#39;usuari nou&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="320" x="80" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="publicar" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Publicar / Editar Article&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Esborrany, mur privat (X dies) o mercat públic&lt;br&gt;Camps tècnics obligatoris · Negociació / Intercanvi&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="310" x="540" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="cercles" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Els Meus Cercles (Mur Privat)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Llista de grups, crear cercle i unir-se per codi&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="280" x="910" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="detall_cercle" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Detall de Cercle&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Articles en exclusivitat i membres convidats&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="270" x="1250" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="xat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Xat i Negociació&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Converses · Regateig acotat (màx. 3 intents)&lt;br&gt;Targeta de proposta d&#39;intercanvi formal&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="540" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="checkout" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Checkout / Transacció&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Compra directa, Lot (descompte) o Intercanvi&lt;br&gt;Mètode d&#39;entrega/enviament i confirmació&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="1080" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="meu_perfil" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;El Meu Perfil&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Els meus articles / esborranys (renovar) · Favorits&lt;br&gt;Historial compres/vendes · &lt;b&gt;Impacte Ecològic (CO2 / aigua)&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="460" x="540" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="valorar" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4A8256;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Valorar Usuari / Reportar&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Puntuació 1–5 (transacció completada)&lt;br&gt;Formulari de reporte d&#39;anunci o usuari&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="360" x="1120" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_dash" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A4329;strokeColor=#1A4329;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#FFFFFF;" value="&lt;b&gt;Panell d&#39;Administració&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Estadístiques i resum d&#39;activitat&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="290" x="80" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_usr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Gestió d&#39;Usuaris&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Consultar, suspendre o baixa (RGPD)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="310" x="440" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_mod" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Incidències i Moderació&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;Revisar reportes, eliminar anuncis i disputes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="310" x="820" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="admin_cat" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E6B47;strokeWidth=2;fontFamily=Helvetica;fontSize=13;fontColor=#1A4329;" value="&lt;b&gt;Categories i Configuració&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; color: #555555;&quot;&gt;CO2/aigua, camps tècnics i dies d&#39;inactivitat&lt;/font&gt;" vertex="1">
+          <mxGeometry height="95" width="320" x="1200" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="inici" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#F7F5F0;" target="fitxa" value="Clic a article">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="fitxa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#F7F5F0;" target="perfil_pub" value="Clic al venedor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="inici" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A8256;strokeWidth=1.5;dashed=1;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#F7F5F0;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" target="auth" value="Entrar / Registre">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="55" y="168" />
+              <mxPoint x="55" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="inici" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;" target="publicar" value="+ Publicar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A8256;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" value="Menú Cercles">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="120" />
+              <mxPoint x="1050" y="120" />
+            </Array>
+            <mxPoint x="240" y="142" as="sourcePoint" />
+            <mxPoint x="1050" y="142" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="fitxa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;" target="xat" value="Xat / Oferta (3) / Intercanvi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="perfil_pub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="checkout" value="Comprar lot">
+          <mxGeometry relative="1" x="-0.0006" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="422.5" />
+              <mxPoint x="1230" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="cercles" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A8256;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#EEF4EF;" target="detall_cercle" value="Obrir cercle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="xat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#EEF4EF;" target="checkout" value="Accepta oferta / intercanvi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="checkout" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A4329;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#EEF4EF;exitX=0.25;exitY=1;entryX=0.75;entryY=0;" target="meu_perfil" value="Transacció tancada (suma CO2)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="405" />
+              <mxPoint x="885" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="meu_perfil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A8256;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#EEF4EF;" target="valorar" value="Valorar / Reportar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="meu_perfil" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A8256;strokeWidth=1.5;dashed=1;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#EEF4EF;exitX=0;exitY=0.5;entryX=0;entryY=0.75;" target="publicar" value="Editar / Renovar">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="502" />
+              <mxPoint x="515" y="194" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="auth" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E6B47;strokeWidth=2;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;" target="admin_dash" value="Login Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="admin_dash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E6B47;strokeWidth=1.5;" target="admin_usr" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="admin_dash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E6B47;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="admin_mod" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="820" />
+              <mxPoint x="975" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="admin_dash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E6B47;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="admin_cat" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="830" />
+              <mxPoint x="1360" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="valorar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2E6B47;strokeWidth=1.5;dashed=1;fontFamily=Helvetica;fontSize=11;fontColor=#1A4329;labelBackgroundColor=#FFFFFF;" target="admin_mod" value="Reportes rebuts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="615" />
+              <mxPoint x="975" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

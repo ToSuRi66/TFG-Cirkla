@@ -1,0 +1,162 @@
+Enum rol_usuari {
+  usuari_registrat
+  administrador
+  personal_tecnic
+}
+
+Enum estat_compte {
+  actiu
+  suspes
+  baixa
+}
+
+Enum estat_publicacio {
+  esborrany
+  mur_privat
+  mercat_public
+  reservat
+  venut
+  intercanviat
+}
+
+Enum estat_incidencia {
+  pendent
+  revisat
+  resolt
+}
+
+Table usuari {
+  id_usuari int [pk, increment]
+  nom varchar(100) [not null]
+  cognoms varchar(150) [not null]
+  correu_electronic varchar(255) [unique, not null]
+  contrasenya_xifrada varchar(255) [not null]
+  ubicacio varchar(150) [not null]
+  rol rol_usuari [not null, default: 'usuari_registrat']
+  estat_compte estat_compte [not null, default: 'actiu']
+  co2_estalviat_total decimal(10,2) [not null, default: 0]
+  aigua_estalviada_total decimal(10,2) [not null, default: 0]
+  data_registre datetime [not null]
+  darrera_connexio datetime [null, note: 'Nullable; usada per detectar inactivitat']
+  Note: 'RGPD: en baixa, anonimitzar dades sense esborrar en cascada.'
+}
+
+Table categoria {
+  id_categoria int [pk, increment]
+  nom varchar(100) [not null]
+  descripcio text
+  estalvi_co2_estimat decimal(10,2) [not null]
+  estalvi_aigua_estimat decimal(10,2) [not null]
+  camps_tecnics_esquema json [note: 'Esquema de camps obligatoris per categoria']
+  id_categoria_pare int [null]
+}
+
+Table article {
+  id_article int [pk, increment]
+  titol varchar(150) [not null]
+  descripcio text [not null]
+  preu decimal(10,2) [not null]
+  estat_conservacio varchar(50) [not null]
+  ubicacio varchar(150) [not null]
+  estat_publicacio estat_publicacio [not null, default: 'esborrany']
+  es_negociable boolean [not null, default: true]
+  obert_a_intercanvi boolean [not null, default: false]
+  preferencies_intercanvi text [null]
+  dades_tecniques json [null, note: 'Valors dels camps tecnics de la categoria']
+  data_creacio datetime [not null]
+  data_ultima_activitat datetime [not null]
+  data_pas_public datetime [null]
+  id_usuari int [not null]
+  id_categoria int [not null]
+}
+
+Table imatge {
+  id_imatge int [pk, increment]
+  url_imatge varchar(500) [not null]
+  ordre int [not null]
+  id_article int [not null]
+}
+
+Table favorit {
+  id_usuari int [not null]
+  id_article int [not null]
+
+  indexes {
+    (id_usuari, id_article) [pk]
+  }
+}
+
+Table conversa {
+  id_conversa int [pk, increment]
+  data_creacio datetime [not null]
+  id_article int [not null]
+  id_usuari_comprador int [not null]
+  id_usuari_venedor int [not null]
+
+  indexes {
+    (id_article, id_usuari_comprador, id_usuari_venedor) [unique]
+  }
+}
+
+Table missatge {
+  id_missatge int [pk, increment]
+  text text [not null]
+  data_enviament datetime [not null]
+  llegit boolean [not null, default: false]
+  id_conversa int [not null]
+  id_usuari_emissor int [not null]
+}
+
+Table valoracio {
+  id_valoracio int [pk, increment]
+  puntuacio int [not null, note: 'CHECK (puntuacio BETWEEN 1 AND 5)']
+  comentari text [null]
+  data datetime [not null]
+  id_usuari_valorador int [not null]
+  id_usuari_valorat int [not null]
+  id_transaccio int [not null]
+
+  indexes {
+    (id_transaccio, id_usuari_valorador) [unique]
+  }
+}
+
+Table incidencia {
+  id_incidencia int [pk, increment]
+  motiu varchar(150) [not null]
+  descripcio text [not null]
+  estat estat_incidencia [not null, default: 'pendent']
+  resolucio text [null]
+  data datetime [not null]
+  data_resolucio datetime [null]
+  id_usuari_reportador int [not null]
+  id_admin_gestor int [null]
+  id_article_reportat int [null]
+  id_usuari_reportat int [null]
+  id_transaccio int [null]
+  Note: 'CHECK: almenys un entre id_article_reportat, id_usuari_reportat o id_transaccio ha de ser NOT NULL.'
+}
+
+Table transaccio {
+  id_transaccio int [pk, note: 'Entitat pont (detall al Bloc 3)']
+}
+
+Ref: categoria.id_categoria_pare > categoria.id_categoria
+Ref: article.id_usuari > usuari.id_usuari
+Ref: article.id_categoria > categoria.id_categoria
+Ref: imatge.id_article > article.id_article
+Ref: favorit.id_usuari > usuari.id_usuari
+Ref: favorit.id_article > article.id_article
+Ref: conversa.id_article > article.id_article
+Ref: conversa.id_usuari_comprador > usuari.id_usuari
+Ref: conversa.id_usuari_venedor > usuari.id_usuari
+Ref: missatge.id_conversa > conversa.id_conversa
+Ref: missatge.id_usuari_emissor > usuari.id_usuari
+Ref: valoracio.id_usuari_valorador > usuari.id_usuari
+Ref: valoracio.id_usuari_valorat > usuari.id_usuari
+Ref: valoracio.id_transaccio > transaccio.id_transaccio
+Ref: incidencia.id_usuari_reportador > usuari.id_usuari
+Ref: incidencia.id_admin_gestor > usuari.id_usuari
+Ref: incidencia.id_article_reportat > article.id_article
+Ref: incidencia.id_usuari_reportat > usuari.id_usuari
+Ref: incidencia.id_transaccio > transaccio.id_transaccio

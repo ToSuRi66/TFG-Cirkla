@@ -1,0 +1,76 @@
+Enum tipus_transaccio {
+  compra_directa
+  compra_lot
+  intercanvi
+}
+
+Enum estat_transaccio {
+  pendent
+  completada
+  cancelada
+}
+
+Table usuari {
+  id_usuari int [pk, note: 'Entitat pont (Bloc 1)']
+  co2_estalviat_total decimal(10,2)
+  aigua_estalviada_total decimal(10,2)
+}
+
+Table article {
+  id_article int [pk, note: 'Entitat pont (Bloc 1)']
+  titol varchar(150)
+  preu decimal(10,2)
+}
+
+Table oferta_negociacio {
+  id_oferta int [pk, note: 'Entitat pont (Bloc 2)']
+}
+
+Table proposta_intercanvi {
+  id_proposta int [pk, note: 'Entitat pont (Bloc 2)']
+}
+
+Table transaccio {
+  id_transaccio int [pk, increment]
+  tipus tipus_transaccio [not null]
+  import_total decimal(10,2) [not null]
+  descompte_aplicat decimal(10,2) [not null, default: 0]
+  metode_entrega varchar(100) [not null]
+  adreca_entrega text [null, note: 'TEXT o JSON']
+  estat estat_transaccio [not null, default: 'pendent']
+  data_transaccio datetime [not null]
+  id_comprador int [not null]
+  id_venedor int [not null]
+  id_oferta_acceptada int [null]
+  id_proposta_intercanvi int [null]
+}
+
+Table detall_transaccio {
+  id_transaccio int [not null]
+  id_article int [not null]
+  preu_final decimal(10,2) [not null]
+  co2_estalviat decimal(10,2) [not null, note: 'Foto fixa de l estalvi en tancar']
+  aigua_estalviada decimal(10,2) [not null, note: 'Foto fixa de l estalvi en tancar']
+  id_usuari_origen int [not null]
+  id_usuari_desti int [not null]
+
+  indexes {
+    (id_transaccio, id_article) [pk]
+  }
+}
+
+Table configuracio_sistema {
+  clau varchar(100) [pk]
+  valor varchar(255) [not null]
+  data_modificacio datetime [not null]
+  Note: 'Opcional: parametres globals com dies_inactivitat_anunci o dies_inactivitat_usuari.'
+}
+
+Ref: transaccio.id_comprador > usuari.id_usuari
+Ref: transaccio.id_venedor > usuari.id_usuari
+Ref: transaccio.id_oferta_acceptada - oferta_negociacio.id_oferta
+Ref: transaccio.id_proposta_intercanvi - proposta_intercanvi.id_proposta
+Ref: detall_transaccio.id_transaccio > transaccio.id_transaccio
+Ref: detall_transaccio.id_article > article.id_article
+Ref: detall_transaccio.id_usuari_origen > usuari.id_usuari
+Ref: detall_transaccio.id_usuari_desti > usuari.id_usuari

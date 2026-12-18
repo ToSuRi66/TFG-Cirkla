@@ -1,0 +1,102 @@
+Enum estat_invitacio {
+  pendent
+  acceptada
+}
+
+Enum estat_oferta {
+  pendent
+  contraoferta
+  acceptada
+  rebutjada
+  esgotada
+}
+
+Enum estat_proposta {
+  pendent
+  acceptada
+  rebutjada
+}
+
+Table usuari {
+  id_usuari int [pk, note: 'Entitat pont (Bloc 1)']
+  nom varchar(100)
+}
+
+Table article {
+  id_article int [pk, note: 'Entitat pont (Bloc 1)']
+  titol varchar(150)
+  estat_publicacio varchar(30)
+  es_negociable boolean
+  obert_a_intercanvi boolean
+  data_pas_public datetime [null]
+}
+
+Table conversa {
+  id_conversa int [pk, note: 'Entitat pont (Bloc 1)']
+}
+
+Table cercle {
+  id_cercle int [pk, increment]
+  nom varchar(100) [not null]
+  descripcio text [null]
+  codi_invitacio varchar(50) [unique, not null]
+  data_creacio datetime [not null]
+  id_usuari_creador int [not null]
+}
+
+Table membre_cercle {
+  id_cercle int [not null]
+  id_usuari int [not null]
+  estat_invitacio estat_invitacio [not null, default: 'pendent']
+  rol_cercle varchar(50) [null]
+  data_unio datetime [null]
+
+  indexes {
+    (id_cercle, id_usuari) [pk]
+  }
+}
+
+Table article_cercle {
+  id_article int [not null]
+  id_cercle int [not null]
+
+  indexes {
+    (id_article, id_cercle) [pk]
+  }
+}
+
+Table oferta_negociacio {
+  id_oferta int [pk, increment]
+  import_ofert decimal(10,2) [not null, note: 'CHECK (import_ofert > 0)']
+  numero_intent int [not null, note: 'CHECK (numero_intent BETWEEN 1 AND 3)']
+  estat estat_oferta [not null, default: 'pendent']
+  data_creacio datetime [not null]
+  id_article int [not null]
+  id_comprador int [not null]
+  id_emissor int [not null]
+  id_conversa int [null]
+}
+
+Table proposta_intercanvi {
+  id_proposta int [pk, increment]
+  estat estat_proposta [not null, default: 'pendent']
+  comentari text [null]
+  data_creacio datetime [not null]
+  id_article_sollicitat int [not null]
+  id_article_ofert int [not null]
+  id_usuari_proposant int [not null]
+  Note: 'En acceptar, una transaccio SQL rebutja la resta de propostes pendents amb aquests articles.'
+}
+
+Ref: cercle.id_usuari_creador > usuari.id_usuari
+Ref: membre_cercle.id_cercle > cercle.id_cercle
+Ref: membre_cercle.id_usuari > usuari.id_usuari
+Ref: article_cercle.id_article > article.id_article
+Ref: article_cercle.id_cercle > cercle.id_cercle
+Ref: oferta_negociacio.id_article > article.id_article
+Ref: oferta_negociacio.id_comprador > usuari.id_usuari
+Ref: oferta_negociacio.id_emissor > usuari.id_usuari
+Ref: oferta_negociacio.id_conversa > conversa.id_conversa
+Ref: proposta_intercanvi.id_article_sollicitat > article.id_article
+Ref: proposta_intercanvi.id_article_ofert > article.id_article
+Ref: proposta_intercanvi.id_usuari_proposant > usuari.id_usuari

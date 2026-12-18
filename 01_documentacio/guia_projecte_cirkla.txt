@@ -1,0 +1,278 @@
+================================================================================
+CIRKLA — GUIA COMPLETA DEL PROJECTE (TFG)
+================================================================================
+
+Nom oficial: Cirkla
+Eslògan: Segona mà dins els teus cercles de confiança.
+Presentació oral: Dilluns dia 21, 8:00 h — Aula E210 (màx. 20 minuts, entrega offline dins Cirkla.zip)
+
+
+--------------------------------------------------------------------------------
+1. DESCRIPCIÓ GENERAL I IDENTITAT DEL PROJECTE
+--------------------------------------------------------------------------------
+
+Cirkla és un portal web generalista de compravenda i intercanvi de segona mà centrat en l'economia circular i la confiança entre usuaris. A diferència dels portals enfocats a un sol nínxol, Cirkla abasta múltiples categories (electrònica, roba, llar, esports, llibres, etc.) aportant eines que resolen els principals punts febles de les plataformes actuals.
+
+IDENTITAT VISUAL
+- Logotip: La "C" forma un cercle exterior que envolta "irkla". Les diagonals de la "k" són dues fletxes: la inferior es manté dins el cercle (circulació interna dins el cercle privat) i la superior surt cap enfora (pas al mercat públic).
+- Paleta cromàtica: Verd fosc (#1A4329) i verd sàlvia (#4A8256) sobre fons neutres càlids (blanc trencat o sorra), diferenciant-se del blau turquesa habitual de Wallapop i Vinted.
+
+PROPOSTA DIFERENCIAL (5 PILARS)
+1. Cercles de confiança (mur privat): Permet publicar primer un article en exclusivitat per a un grup tancat (amics, veïns, companys de feina o estudi) durant un termini configurable (ex. 7 dies) i fer-lo passar automàticament al mercat públic si ningú el reserva.
+2. Regateig acotat (màxim 3 oportunitats): Evita ofertes irrisòries i correu brossa limitant la negociació a un màxim de 3 intents, amb opció d'activar o desactivar la negociació a cada anunci.
+3. Intercanvis formals i compra per lots: Permet marcar articles com a oberts a intercanvi (proposant un article propi com a moneda de canvi) i comprar lots combinats d'un mateix venedor amb descompte automàtic.
+4. Control d'anuncis fantasma i transparència: Caducitat i pausa automàtica configurable per inactivitat del venedor (l'anunci passa a esborrany) i camps tècnics obligatoris segons la categoria (ex. salut de bateria en electrònica o mesures en roba).
+5. Comptador d'impacte ecològic: Estima l'estalvi de CO2 i aigua per categoria i acumula aquest impacte a l'historial ambiental de cada usuari en tancar cada venda o intercanvi.
+
+COMPARATIVA AMB LA COMPETÈNCIA
+- Wallapop:
+  * Pros: Gran volum d'usuaris, proximitat i xat integrat.
+  * Contres: Anuncis abandonats ("fantasma"), regateig agressiu sense límit i sense grups privats.
+  * Com ho millora Cirkla: Caducitat automàtica per inactivitat, regateig acotat a 3 intents i cercles de confiança.
+
+- Vinted:
+  * Pros: Bona experiència en compra per lots i enviaments integrats.
+  * Contres: Orientat principalment a moda; sense intercanvi formal ni mur privat.
+  * Com ho millora Cirkla: Portal generalista, intercanvi formal d'articles, lots multimarca i impacte ambiental mesurat.
+
+- Milanuncios:
+  * Pros: Molta varietat de categories generalistes.
+  * Contres: Interfície menys enfocada a la confiança, poca estandardització tècnica dels anuncis.
+  * Com ho millora Cirkla: Camps tècnics obligatoris per categoria, valoracions verificades per transacció i disseny net.
+
+
+--------------------------------------------------------------------------------
+2. STAKEHOLDERS I ROLS
+--------------------------------------------------------------------------------
+
+STAKEHOLDERS DIRECTES (interactuen amb l'aplicació)
+
+- Usuari no registrat (convidat / anònim):
+  * Consulta el catàleg públic d'articles.
+  * Cerca articles aplicant filtres (preu, categoria, ubicació).
+  * Visualitza fitxes detallades d'articles i perfils/valoracions públiques de venedors.
+  * Es registra per crear un compte nou.
+
+- Usuari registrat (comprador i venedor):
+  * Gestiona el seu compte (inici/tancament de sessió i edició de perfil).
+  * Crea esborranys i publica articles als seus cercles privats o al mercat públic.
+  * Edita, renova, marca com a reservat/venut o elimina els seus articles.
+  * Desa favorits i xateja amb altres usuaris.
+  * Negocia preus dins del límit de 3 intents, proposa intercanvis i compra articles individuals o per lots.
+  * Consulta el seu historial de compres/vendes i el seu impacte ecològic acumulat.
+  * Valora altres usuaris després d'una transacció i reporta incidències.
+
+- Administrador del portal:
+  * Consulta, suspèn o dona de baixa comptes d'usuaris.
+  * Revisa i elimina anuncis reportats que incompleixin les normes.
+  * Crea, modifica i elimina categories i subcategories (incloent-hi els valors d'estalvi de CO2/aigua i camps tècnics).
+  * Configura el termini d'inactivitat per al control d'anuncis fantasma.
+  * Gestiona i resol incidències o disputes entre usuaris.
+  * Consulta informes i estadístiques d'activitat de la plataforma.
+
+- Personal tècnic:
+  * Consulta els registres d'errors (logs) del sistema.
+  * Realitza tasques de manteniment i validació de la base de dades.
+  * Supervisa el rendiment, la seguretat i la disponibilitat del servidor.
+  * Gestiona les còpies de seguretat i la recuperació del sistema.
+
+STAKEHOLDERS INDIRECTES (no operen el dia a dia dins l'app)
+- Accionistes / Direcció: Defineixen estratègia, sostenibilitat econòmica i creixement del portal.
+- Transportistes / Empreses de missatgeria: Gestionen la logística i el lliurament dels enviaments.
+- Responsable legal / RGPD: Vetlla pel compliment de la protecció de dades i l'anonimització en baixes.
+- Equip de suport / Atenció al client: Atén consultes externes i escala casos complexos.
+
+
+--------------------------------------------------------------------------------
+3. REQUISITS FUNCIONALS I NO FUNCIONALS
+--------------------------------------------------------------------------------
+
+3.1 REQUISITS FUNCIONALS — BASE
+
+Usuari no registrat (anònim):
+- Usuari anònim consultar el catàleg d'articles publicats al mercat públic.
+- Usuari anònim cercar articles aplicant filtres de preu, categoria i localització.
+- Usuari anònim visualitzar la fitxa detallada d'un article (fotografies, descripció, preu i estat).
+- Usuari anònim consultar el perfil públic i les valoracions d'un venedor.
+- Usuari anònim registrar-se a la plataforma creant un compte nou.
+
+Usuari registrat:
+- Usuari registrat tenir nom, cognoms, correu electrònic, contrasenya i ubicació.
+- Usuari registrat iniciar i tancar sessió al seu compte.
+- Usuari registrat editar les dades del seu perfil personal.
+- Usuari registrat crear esborranys d'articles.
+- Usuari registrat publicar esborranys al seu mur privat o cercles.
+- Usuari registrat publicar articles al mercat públic.
+- Usuari registrat editar els seus articles publicats.
+- Usuari registrat eliminar els seus propis articles.
+- Usuari registrat marcar un article propi com a reservat o venut.
+- Usuari registrat desar articles d'altres usuaris a la seva llista de favorits.
+- Usuari registrat xatejar amb altres usuaris registrats.
+- Usuari registrat comprar un article disponible seleccionant el mètode d'entrega o enviament.
+- Usuari registrat consultar l'historial de les seves compres i vendes.
+- Usuari registrat valorar un altre usuari després de completar una transacció.
+- Usuari registrat reportar un anunci o un usuari que incompleixi les normes.
+
+Administrador:
+- Administrador consultar el llistat complet d'usuaris registrats.
+- Administrador suspendre o donar de baixa el compte d'un usuari.
+- Administrador revisar els anuncis reportats pels usuaris.
+- Administrador eliminar un article que incompleixi les normes del portal.
+- Administrador crear, modificar i eliminar categories del catàleg.
+- Administrador gestionar i resoldre incidències entre compradors i venedors.
+- Administrador consultar informes i estadístiques d'activitat de la plataforma.
+
+Personal tècnic:
+- Personal tècnic consultar els registres d'errors del sistema.
+- Personal tècnic realitzar tasques de manteniment i validació de la base de dades.
+- Personal tècnic gestionar les còpies de seguretat del sistema.
+
+
+3.2 REQUISITS FUNCIONALS — DIFERENCIALS
+
+Regateig acotat (3 oportunitats):
+- Usuari registrat activar o desactivar l'opció de negociació de preu en publicar un article.
+- Usuari registrat enviar una oferta econòmica per un article negociable fins a un límit màxim de 3 intents.
+- Usuari registrat acceptar, rebutjar o respondre amb una contraoferta dins del límit de 3 oportunitats per negociació.
+
+Cercles de confiança (mur privat):
+- Usuari registrat crear cercles de confiança convidant altres usuaris registrats.
+- Usuari registrat publicar un article en exclusivitat per als seus cercles de confiança durant un termini definit.
+- Usuari registrat configurar el pas automàtic d'un article del mur privat al mercat públic un cop exhaurit el termini establert.
+
+Intercanvis i compra per lots:
+- Usuari registrat marcar un article com a disponible per a intercanvi indicant les seves preferències.
+- Usuari registrat proposar un article propi com a moneda de canvi per l'article d'un altre usuari.
+- Usuari registrat seleccionar diversos articles d'un mateix venedor per comprar-los en un lot conjunt.
+
+Control d'anuncis fantasma i transparència:
+- Usuari registrat completar camps tècnics obligatoris segons la categoria de l'article.
+- Usuari registrat renovar la vigència d'un article actiu per mantenir-lo visible al catàleg.
+- Administrador configurar el termini d'inactivitat a partir del qual un article passa automàticament a estat d'esborrany.
+
+Impacte ecològic i economia circular:
+- Usuari registrat consultar l'estalvi estimat de CO2 i aigua associat a cada article.
+- Usuari registrat visualitzar al seu perfil l'historial acumulat d'impacte ambiental positiu.
+- Administrador assignar els valors d'estalvi ambiental corresponents a cada categoria del catàleg.
+
+
+3.3 REQUISITS NO FUNCIONALS (MESURABLES)
+- Rendiment: Temps de càrrega de cada pàgina i dels resultats del cercador inferior a 2 segons.
+- Concurrència: Capacitat per atendre com a mínim 200 usuaris simultanis sense degradació del servei.
+- Seguretat i privacitat: Emmagatzematge xifrat de contrasenyes i dades personals, amb compliment estricte de l'RGPD (anonimització en baixes).
+- Disponibilitat: Servei operatiu com a mínim el 99% del temps.
+- Adaptabilitat: Navegació i visualització correctes des d'ordinador, tauleta i telèfon mòbil (disseny responsive).
+- Recuperació: Generació automàtica de còpies de seguretat diàries de la base de dades.
+
+
+--------------------------------------------------------------------------------
+4. DISSENY DE LA BASE DE DADES (16 TAULES FIXES + 1 OPCIONAL)
+--------------------------------------------------------------------------------
+
+Convenció: snake_case, minúscules i sense accents.
+Divisió en 3 blocs per facilitar la lectura a la presentació:
+
+BLOC 1 — NUCLI BASE I MODERACIÓ (9 taules)
+1. usuari (PK: id_usuari)
+   - Camps clau: correu_electronic (UNIQUE), rol, estat_compte, co2_estalviat_total, aigua_estalviada_total, data_registre, darrera_connexio (nullable).
+   - Nota RGPD: en cas de baixa, anonimitzar dades sense esborrar en cascada.
+   - Relacions: 1:N amb article, conversa, missatge, valoracio i incidencia.
+
+2. categoria (PK: id_categoria)
+   - Camps clau: nom, descripcio, estalvi_co2_estimat, estalvi_aigua_estimat, camps_tecnics_esquema (JSON), id_categoria_pare (FK nullable).
+   - Relacions: reflexiva 0..1:N (subcategories) i 1:N amb article.
+
+3. article (PK: id_article)
+   - Camps clau: titol, descripcio, preu, estat_conservacio, ubicacio, estat_publicacio (ENUM), es_negociable, obert_a_intercanvi, preferencies_intercanvi, dades_tecniques (JSON), data_creacio, data_ultima_activitat, data_pas_public (nullable).
+   - Relacions: N:1 amb usuari i categoria; 1:N amb imatge.
+
+4. imatge (PK: id_imatge)
+   - Camps clau: url_imatge, ordre, id_article (FK).
+   - Relacions: N:1 amb article.
+
+5. favorit (PK composta: id_usuari, id_article)
+   - Relacions: resol N:M entre usuari i article.
+
+6. conversa (PK: id_conversa)
+   - Restricció: UNIQUE(id_article, id_usuari_comprador, id_usuari_venedor).
+   - Relacions: N:1 amb article i usuari (comprador i venedor); 1:N amb missatge.
+
+7. missatge (PK: id_missatge)
+   - Camps clau: text, data_enviament, llegit, id_conversa (FK), id_usuari_emissor (FK).
+   - Relacions: N:1 amb conversa i usuari.
+
+8. valoracio (PK: id_valoracio)
+   - Restriccions: CHECK (puntuacio BETWEEN 1 AND 5), UNIQUE(id_transaccio, id_usuari_valorador).
+   - Relacions: N:1 amb transaccio i usuari (valorador i valorat).
+
+9. incidencia (PK: id_incidencia)
+   - Camps clau: motiu, descripcio, estat (pendent/revisat/resolt), resolucio, data, data_resolucio.
+   - Restricció: CHECK d'almenys un camp reportat no nul (article, usuari o transaccio).
+   - Relacions: N:1 amb usuari (reportador, admin gestor, reportat), article i transaccio.
+
+BLOC 2 — CERCLES PRIVATS I NEGOCIACIÓ (5 taules)
+10. cercle (PK: id_cercle)
+    - Camps clau: nom, descripcio, codi_invitacio (UNIQUE), data_creacio, id_usuari_creador (FK).
+    - Relacions: N:1 amb usuari (creador).
+
+11. membre_cercle (PK composta: id_cercle, id_usuari)
+    - Camps clau: estat_invitacio (pendent/acceptada), rol_cercle, data_unio.
+    - Relacions: resol N:M entre cercle i usuari.
+
+12. article_cercle (PK composta: id_article, id_cercle)
+    - Relacions: resol N:M entre article i cercle.
+
+13. oferta_negociacio (PK: id_oferta)
+    - Restriccions: CHECK (import_ofert > 0), CHECK (numero_intent BETWEEN 1 AND 3).
+    - Camps clau: estat (pendent/contraoferta/acceptada/rebutjada/esgotada), data_creacio.
+    - Relacions: N:1 amb article, usuari (comprador i emissor) i conversa (nullable).
+
+14. proposta_intercanvi (PK: id_proposta)
+    - Camps clau: estat (pendent/acceptada/rebutjada), comentari, data_creacio.
+    - Nota: en acceptar, una transacció SQL rebutja la resta de propostes pendents amb aquells articles.
+    - Relacions: N:1 amb article (sollicitat i ofert) i usuari (proposant).
+
+BLOC 3 — TRANSACCIONS, IMPACTE ECOLÒGIC I CONFIGURACIÓ (3 taules)
+15. transaccio (PK: id_transaccio)
+    - Camps clau: tipus (compra_directa/compra_lot/intercanvi), import_total, descompte_aplicat, metode_entrega, adreca_entrega, estat (pendent/completada/cancelada), data_transaccio.
+    - Relacions: N:1 amb usuari (comprador i venedor); 0..1:0..1 amb oferta_negociacio i proposta_intercanvi.
+
+16. detall_transaccio (PK composta: id_transaccio, id_article)
+    - Camps clau: preu_final, co2_estalviat, aigua_estalviada (foto fixa en tancar), id_usuari_origen (FK), id_usuari_desti (FK).
+    - Relacions: N:1 amb transaccio, article i usuari (origen i destí).
+
+17. configuracio_sistema [OPCIONAL] (PK: clau)
+    - Camps clau: valor, data_modificacio (ex. dies_inactivitat_anunci o dies_inactivitat_usuari).
+
+
+--------------------------------------------------------------------------------
+5. ORDRE LÒGIC DE DESENVOLUPAMENT (FULL DE RUTA)
+--------------------------------------------------------------------------------
+
+1. Fase 1 — Nucli funcional:
+   Autenticació i rols, gestió de perfils, CRUD d'articles amb imatges i categories, cerca i filtres, favorits, xat i compra directa.
+
+2. Fase 2 — Diferenciació ràpida:
+   Camps tècnics obligatoris per categoria, control automàtic d'anuncis fantasma, comptador d'impacte ecològic (CO2/aigua) i regateig acotat a 3 intents.
+
+3. Fase 3 — Diferenciació avançada:
+   Cercles de confiança amb pas automàtic al mercat públic, intercanvis formals bidireccionals, compra per lots amb descompte i panell complet d'administració/moderació.
+
+
+--------------------------------------------------------------------------------
+6. GUIA DE LA PRESENTACIÓ ORAL (18 MIN + 2 MIN DE MARGE)
+--------------------------------------------------------------------------------
+
+REPARTIMENT ORIENTATIU DEL TEMPS
+- Bloc 1 (3 min): Introducció, identitat, 5 pilars diferencials i comparativa amb la competència (Wallapop, Vinted, Milanuncios).
+- Bloc 2 (2 min): Stakeholders directes (remarcant Administrador vs. Personal tècnic) i indirectes.
+- Bloc 3 (3 min): Requisits Funcionals (base i diferencials) i No Funcionals mesurables.
+- Bloc 4 (4 min): Mapa de navegació i Mockups (enllaçant cada pantalla amb la següent).
+- Bloc 5 (5 min): Base de Dades dividida en 3 blocs (Bloc 1: 2 min | Bloc 2: 1,5 min | Bloc 3: 1,5 min).
+- Bloc 6 (1 min): Ordre lògic de desenvolupament i tancament.
+
+CHECKLIST OBLIGATORI ABANS DE DILLUNS 21 (8:00, AULA E210)
+[ ] Empaquetar tots els fitxers dins Cirkla.zip (presentació + còpia PDF + diagrames SVG/PNG locals).
+[ ] Comprovar que funciona 100% offline sense dependre d'internet ni tipografies externes.
+[ ] Verificar un sol idioma coherent (català) a totes les diapositives, mockups i diagrames.
+[ ] Assajar el repartiment equilibrat entre els membres de l'equip (objectiu: 18-19 minuts).

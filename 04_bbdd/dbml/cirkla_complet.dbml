@@ -1,0 +1,321 @@
+Enum rol_usuari {
+  usuari_registrat
+  administrador
+  personal_tecnic
+}
+
+Enum estat_compte {
+  actiu
+  suspes
+  baixa
+}
+
+Enum estat_publicacio {
+  esborrany
+  mur_privat
+  mercat_public
+  reservat
+  venut
+  intercanviat
+}
+
+Enum estat_incidencia {
+  pendent
+  revisat
+  resolt
+}
+
+Enum estat_invitacio {
+  pendent
+  acceptada
+}
+
+Enum estat_oferta {
+  pendent
+  contraoferta
+  acceptada
+  rebutjada
+  esgotada
+}
+
+Enum estat_proposta {
+  pendent
+  acceptada
+  rebutjada
+}
+
+Enum tipus_transaccio {
+  compra_directa
+  compra_lot
+  intercanvi
+}
+
+Enum estat_transaccio {
+  pendent
+  completada
+  cancelada
+}
+
+Table usuari {
+  id_usuari int [pk, increment]
+  nom varchar(100) [not null]
+  cognoms varchar(150) [not null]
+  correu_electronic varchar(255) [unique, not null]
+  contrasenya_xifrada varchar(255) [not null]
+  ubicacio varchar(150) [not null]
+  rol rol_usuari [not null, default: 'usuari_registrat']
+  estat_compte estat_compte [not null, default: 'actiu']
+  co2_estalviat_total decimal(10,2) [not null, default: 0]
+  aigua_estalviada_total decimal(10,2) [not null, default: 0]
+  data_registre datetime [not null]
+  darrera_connexio datetime [null]
+}
+
+Table categoria {
+  id_categoria int [pk, increment]
+  nom varchar(100) [not null]
+  descripcio text
+  estalvi_co2_estimat decimal(10,2) [not null]
+  estalvi_aigua_estimat decimal(10,2) [not null]
+  camps_tecnics_esquema json
+  id_categoria_pare int [null]
+}
+
+Table article {
+  id_article int [pk, increment]
+  titol varchar(150) [not null]
+  descripcio text [not null]
+  preu decimal(10,2) [not null]
+  estat_conservacio varchar(50) [not null]
+  ubicacio varchar(150) [not null]
+  estat_publicacio estat_publicacio [not null, default: 'esborrany']
+  es_negociable boolean [not null, default: true]
+  obert_a_intercanvi boolean [not null, default: false]
+  preferencies_intercanvi text [null]
+  dades_tecniques json [null]
+  data_creacio datetime [not null]
+  data_ultima_activitat datetime [not null]
+  data_pas_public datetime [null]
+  id_usuari int [not null]
+  id_categoria int [not null]
+}
+
+Table imatge {
+  id_imatge int [pk, increment]
+  url_imatge varchar(500) [not null]
+  ordre int [not null]
+  id_article int [not null]
+}
+
+Table favorit {
+  id_usuari int [not null]
+  id_article int [not null]
+
+  indexes {
+    (id_usuari, id_article) [pk]
+  }
+}
+
+Table conversa {
+  id_conversa int [pk, increment]
+  data_creacio datetime [not null]
+  id_article int [not null]
+  id_usuari_comprador int [not null]
+  id_usuari_venedor int [not null]
+
+  indexes {
+    (id_article, id_usuari_comprador, id_usuari_venedor) [unique]
+  }
+}
+
+Table missatge {
+  id_missatge int [pk, increment]
+  text text [not null]
+  data_enviament datetime [not null]
+  llegit boolean [not null, default: false]
+  id_conversa int [not null]
+  id_usuari_emissor int [not null]
+}
+
+Table valoracio {
+  id_valoracio int [pk, increment]
+  puntuacio int [not null, note: 'CHECK (puntuacio BETWEEN 1 AND 5)']
+  comentari text [null]
+  data datetime [not null]
+  id_usuari_valorador int [not null]
+  id_usuari_valorat int [not null]
+  id_transaccio int [not null]
+
+  indexes {
+    (id_transaccio, id_usuari_valorador) [unique]
+  }
+}
+
+Table incidencia {
+  id_incidencia int [pk, increment]
+  motiu varchar(150) [not null]
+  descripcio text [not null]
+  estat estat_incidencia [not null, default: 'pendent']
+  resolucio text [null]
+  data datetime [not null]
+  data_resolucio datetime [null]
+  id_usuari_reportador int [not null]
+  id_admin_gestor int [null]
+  id_article_reportat int [null]
+  id_usuari_reportat int [null]
+  id_transaccio int [null]
+  Note: 'CHECK: almenys un dels camps reportats ha de ser NOT NULL.'
+}
+
+Table cercle {
+  id_cercle int [pk, increment]
+  nom varchar(100) [not null]
+  descripcio text [null]
+  codi_invitacio varchar(50) [unique, not null]
+  data_creacio datetime [not null]
+  id_usuari_creador int [not null]
+}
+
+Table membre_cercle {
+  id_cercle int [not null]
+  id_usuari int [not null]
+  estat_invitacio estat_invitacio [not null, default: 'pendent']
+  rol_cercle varchar(50) [null]
+  data_unio datetime [null]
+
+  indexes {
+    (id_cercle, id_usuari) [pk]
+  }
+}
+
+Table article_cercle {
+  id_article int [not null]
+  id_cercle int [not null]
+
+  indexes {
+    (id_article, id_cercle) [pk]
+  }
+}
+
+Table oferta_negociacio {
+  id_oferta int [pk, increment]
+  import_ofert decimal(10,2) [not null, note: 'CHECK (import_ofert > 0)']
+  numero_intent int [not null, note: 'CHECK (numero_intent BETWEEN 1 AND 3)']
+  estat estat_oferta [not null, default: 'pendent']
+  data_creacio datetime [not null]
+  id_article int [not null]
+  id_comprador int [not null]
+  id_emissor int [not null]
+  id_conversa int [null]
+}
+
+Table proposta_intercanvi {
+  id_proposta int [pk, increment]
+  estat estat_proposta [not null, default: 'pendent']
+  comentari text [null]
+  data_creacio datetime [not null]
+  id_article_sollicitat int [not null]
+  id_article_ofert int [not null]
+  id_usuari_proposant int [not null]
+}
+
+Table transaccio {
+  id_transaccio int [pk, increment]
+  tipus tipus_transaccio [not null]
+  import_total decimal(10,2) [not null]
+  descompte_aplicat decimal(10,2) [not null, default: 0]
+  metode_entrega varchar(100) [not null]
+  adreca_entrega text [null]
+  estat estat_transaccio [not null, default: 'pendent']
+  data_transaccio datetime [not null]
+  id_comprador int [not null]
+  id_venedor int [not null]
+  id_oferta_acceptada int [null]
+  id_proposta_intercanvi int [null]
+}
+
+Table detall_transaccio {
+  id_transaccio int [not null]
+  id_article int [not null]
+  preu_final decimal(10,2) [not null]
+  co2_estalviat decimal(10,2) [not null]
+  aigua_estalviada decimal(10,2) [not null]
+  id_usuari_origen int [not null]
+  id_usuari_desti int [not null]
+
+  indexes {
+    (id_transaccio, id_article) [pk]
+  }
+}
+
+Table configuracio_sistema {
+  clau varchar(100) [pk]
+  valor varchar(255) [not null]
+  data_modificacio datetime [not null]
+}
+
+TableGroup bloc_1_nucli_moderacio [color: #1A4329] {
+  usuari
+  categoria
+  article
+  imatge
+  favorit
+  conversa
+  missatge
+  valoracio
+  incidencia
+}
+
+TableGroup bloc_2_cercles_negociacio [color: #4A8256] {
+  cercle
+  membre_cercle
+  article_cercle
+  oferta_negociacio
+  proposta_intercanvi
+}
+
+TableGroup bloc_3_transaccions_config [color: #2E6B47] {
+  transaccio
+  detall_transaccio
+  configuracio_sistema
+}
+
+Ref: categoria.id_categoria_pare > categoria.id_categoria
+Ref: article.id_usuari > usuari.id_usuari
+Ref: article.id_categoria > categoria.id_categoria
+Ref: imatge.id_article > article.id_article
+Ref: favorit.id_usuari > usuari.id_usuari
+Ref: favorit.id_article > article.id_article
+Ref: conversa.id_article > article.id_article
+Ref: conversa.id_usuari_comprador > usuari.id_usuari
+Ref: conversa.id_usuari_venedor > usuari.id_usuari
+Ref: missatge.id_conversa > conversa.id_conversa
+Ref: missatge.id_usuari_emissor > usuari.id_usuari
+Ref: valoracio.id_usuari_valorador > usuari.id_usuari
+Ref: valoracio.id_usuari_valorat > usuari.id_usuari
+Ref: valoracio.id_transaccio > transaccio.id_transaccio
+Ref: incidencia.id_usuari_reportador > usuari.id_usuari
+Ref: incidencia.id_admin_gestor > usuari.id_usuari
+Ref: incidencia.id_article_reportat > article.id_article
+Ref: incidencia.id_usuari_reportat > usuari.id_usuari
+Ref: incidencia.id_transaccio > transaccio.id_transaccio
+Ref: cercle.id_usuari_creador > usuari.id_usuari
+Ref: membre_cercle.id_cercle > cercle.id_cercle
+Ref: membre_cercle.id_usuari > usuari.id_usuari
+Ref: article_cercle.id_article > article.id_article
+Ref: article_cercle.id_cercle > cercle.id_cercle
+Ref: oferta_negociacio.id_article > article.id_article
+Ref: oferta_negociacio.id_comprador > usuari.id_usuari
+Ref: oferta_negociacio.id_emissor > usuari.id_usuari
+Ref: oferta_negociacio.id_conversa > conversa.id_conversa
+Ref: proposta_intercanvi.id_article_sollicitat > article.id_article
+Ref: proposta_intercanvi.id_article_ofert > article.id_article
+Ref: proposta_intercanvi.id_usuari_proposant > usuari.id_usuari
+Ref: transaccio.id_comprador > usuari.id_usuari
+Ref: transaccio.id_venedor > usuari.id_usuari
+Ref: transaccio.id_oferta_acceptada - oferta_negociacio.id_oferta
+Ref: transaccio.id_proposta_intercanvi - proposta_intercanvi.id_proposta
+Ref: detall_transaccio.id_transaccio > transaccio.id_transaccio
+Ref: detall_transaccio.id_article > article.id_article
+Ref: detall_transaccio.id_usuari_origen > usuari.id_usuari
+Ref: detall_transaccio.id_usuari_desti > usuari.id_usuari
